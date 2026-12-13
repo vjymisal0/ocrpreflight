@@ -1,0 +1,5 @@
+/ocrpreflight
+/ocrpreflight.exe
+/dist/
+*.test
+/coverage.out
