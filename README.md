@@ -102,6 +102,16 @@ go vet ./...
 go test -bench=Page -benchmem .
 ```
 
+GitHub Actions runs the tests on Linux, Windows and macOS for every pull request and push to `main`.
+
+To release, merge to `main`, wait for the tests, then push a `vX.Y.Z` tag. The tag is what `go install` and `go get` use. No workflow builds the binaries, so make them by hand for Linux, macOS and Windows on `amd64` and `arm64`:
+
+```sh
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "-X main.version=vX.Y.Z" ./cmd/ocrpreflight
+```
+
+Attach the archives and a `SHA256SUMS.txt` to the GitHub release, with the same file names as the [last one](https://github.com/vjymisal0/ocrpreflight/releases/latest).
+
 ## Support
 
 [Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0).
